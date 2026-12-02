@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BunkVibe Privacy Policy: what information the app stores with Supabase, how cloud sync works, and how to manage your data." />
+    <title>Privacy Policy — BunkVibe</title>
+    <style>
+        :root { color-scheme: light dark; font-family: Inter, Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 32px 16px; }
+        main { max-width: 860px; margin: 0 auto; padding: 32px; border: 1px solid #e2e8f0; border-radius: 24px; background: #fff; line-height: 1.7; }
+        h1, h2 { line-height: 1.25; color: #312e81; }
+        h1 { margin-top: 0; font-size: clamp(2rem, 5vw, 2.7rem); }
+        h2 { margin-top: 2rem; font-size: 1.25rem; }
+        p, li { color: #334155; }
+        a { color: #4f46e5; }
+        address { font-style: normal; }
+        .updated, .notice { color: #64748b; font-size: .9rem; }
+        .notice { padding: 12px 16px; border-left: 4px solid #6366f1; background: #eef2ff; }
+        @media (prefers-color-scheme: dark) {
+            :root { background: #0b0f19; color: #f1f5f9; }
+            main { background: #111827; border-color: #1f2937; }
+            h1, h2 { color: #c7d2fe; }
+            p, li { color: #cbd5e1; }
+            a { color: #a5b4fc; }
+            .updated, .notice { color: #94a3b8; }
+            .notice { background: #1e1b4b; }
+        }
+        @media (max-width: 600px) { body { padding: 12px; } main { padding: 22px; border-radius: 18px; } }
+    </style>
+</head>
+<body>
+<main>
+    <p><a href="./">← Back to BunkVibe</a> · <a href="terms.html">Terms &amp; Conditions</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective date: November 28, 2026</p>
+    <p>This policy explains how BunkVibe handles information when you use the website. BunkVibe is a browser-based attendance planner operated by BunkVibe Administration.</p>
+
+    <h2>Who operates BunkVibe</h2>
+    <address>
+        BunkVibe Administration<br />
+        Saiangsh Bhattacharya<br />
+        Agartala, Tripura, 799006, India<br />
+        Email: <a href="mailto:saiangsh11@gmail.com?subject=Privacy%20Request">saiangsh11@gmail.com</a>
+    </address>
+    <p>For privacy requests, include “Privacy Request” in the subject line.</p>
+
+    <h2>Information the app handles</h2>
+    <ul>
+        <li><strong>Profile and account details:</strong> name, email address, institute, department, year, batch, phone number, attendance target, and tentative exam date, if you provide them.</li>
+        <li><strong>App data:</strong> timetable and subject details, attendance entries and calculations, holidays, tasks and deadlines, reminder preferences, in-app alerts, and theme settings.</li>
+        <li><strong>Account details:</strong> email/password authentication and optional Google sign-in are provided by Supabase Auth. Supabase receives the information needed to authenticate your account, such as your email address and, for Google sign-in, the profile information shared by Google.</li>
+        <li><strong>Authentication session:</strong> the browser stores the Supabase session so you can remain signed in. Your password is handled by Supabase Auth and is not stored in the BunkVibe app state.</li>
+    </ul>
+
+    <h2>Where your data is stored</h2>
+    <p>When you sign in, BunkVibe stores your app state in a Supabase-hosted database and keeps a browser-local copy for normal operation. The database is configured so an authenticated account can access only its own app-state row. Local copies may be accessible to someone with access to your browser profile or device. Supabase processes account and app data under its own policies and the project’s configured region.</p>
+    <p>Google sign-in is an optional authentication method configured through Supabase; BunkVibe does not request Google Drive access or store app backups in Google Drive.</p>
+
+    <h2>Timetable uploads and notifications</h2>
+    <p>When you import a timetable PDF or image, BunkVibe processes it in your browser to extract timetable information; the current app does not upload that file to a BunkVibe server. The app may download PDF/OCR software libraries from public content-delivery services to perform that processing. Browser notifications are controlled by your browser and operating system; notification text may be visible to people who can see your screen or lock screen.</p>
+
+    <h2>Third-party services</h2>
+    <p>The website uses Supabase for authentication and cloud storage, Vercel to serve the website and API, Google only if you choose Google sign-in, and content-delivery services for interface and timetable-scanning libraries. These providers may receive technical information such as your IP address and browser details when resources are requested, and their own privacy policies apply.</p>
+    <p>BunkVibe does not currently use its own advertising or analytics service.</p>
+
+    <h2>Why information is used</h2>
+    <p>Information is used to authenticate your account, operate the attendance planner, calculate attendance estimates, save your profile and routines, provide reminders, and sync your app state between devices. We do not sell your personal information or use it for targeted advertising.</p>
+
+    <h2>Retention and your choices</h2>
+    <ul>
+        <li>App data is kept in your Supabase account and a browser-local copy. You can export a JSON backup in the app. Clearing browser data removes the local copy but does not delete the cloud copy.</li>
+        <li>To request deletion of your account and associated cloud data, email <a href="mailto:saiangsh11@gmail.com?subject=Privacy%20Request">saiangsh11@gmail.com</a>. Deleting your local browser data does not delete your Supabase account.</li>
+        <li>You can revoke BunkVibe’s Google sign-in access in your Google Account security settings if you used Google to authenticate. This does not itself delete your BunkVibe account or cloud data.</li>
+    </ul>
+
+    <h2>Children and young users</h2>
+    <p>BunkVibe is not intended for children under 13. If you are 13 or older but under 18, use the app only with permission from a parent or legal guardian. A parent or guardian may contact us with questions or concerns.</p>
+
+    <h2>Security and international processing</h2>
+    <p>BunkVibe uses authenticated requests and database row-level security, but no online service can guarantee absolute security. Use a unique password, protect your devices, and keep an exported backup of important information. Supabase, Vercel, Google (if used), and website resource providers may process information in other countries under their terms and safeguards.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We may update this policy as the app changes. The effective date above will be updated when a new version is published. Please review this page periodically.</p>
+
+    <h2>Contact</h2>
+    <p>For questions or privacy requests, contact <a href="mailto:saiangsh11@gmail.com?subject=Privacy%20Request">saiangsh11@gmail.com</a> or write to:</p>
+    <address>BunkVibe Administration, Saiangsh Bhattacharya, Agartala, Tripura, 799006, India.</address>
+</main>
+</body>
+</html>

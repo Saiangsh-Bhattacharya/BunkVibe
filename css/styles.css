@@ -1,0 +1,67 @@
+body {
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+ ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+ ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+ ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.4);
+    border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.5);
+}
+
+@keyframes scanLine {
+    0% {
+        top: 0%;
+        opacity: 0.9;
+    }
+    50% {
+        top: 95%;
+        opacity: 1;
+    }
+    100% {
+        top: 0%;
+        opacity: 0.9;
+    }
+}
+
+.animate-scan {
+    animation: scanLine 2s ease-in-out infinite;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #printable-report,
+    #printable-report * {
+        visibility: visible;
+    }
+    #printable-report {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 20px;
+    }
+}

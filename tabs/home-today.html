@@ -1,0 +1,107 @@
+<!-- Live 10-Min Pre-Class Reminder & Quick Action Banner -->
+<div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 dark:from-indigo-900/90 dark:via-violet-900/80 dark:to-slate-900 border border-indigo-500/30 p-5 text-white shadow-lg shadow-indigo-500/10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="live-clock-label">BunkVibe Attendance & 10-Min Alerts Active</span>
+            </div>
+            <h2 id="next-class-headline" class="text-xl sm:text-2xl font-display font-bold tracking-tight pt-1">
+                Next Scheduled: Data Structures (09:00)
+            </h2>
+            <p id="next-class-subtext" class="text-indigo-100 text-xs sm:text-sm">
+                10-minute pre-class browser & in-app alert armed.
+            </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="banner-quick-present-btn" onclick="quickMarkFeaturedPresent()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Quick Mark Present</span>
+            </button>
+            <button onclick="triggerTestPreClassReminder()" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span>Test 10-Min Alert</span>
+            </button>
+            <button onclick="openExtraClassModal()" class="px-3.5 py-2.5 rounded-xl bg-indigo-500/40 hover:bg-indigo-500/60 border border-white/25 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Extra Class</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Focused Two-Column Home Layout: Left = Today's Classes & Quick Marking | Right = Recovery Tips -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left 7 Cols: Today's Classes & Quick Attendance Marking -->
+    <div class="lg:col-span-12 space-y-4">
+        <!-- Date Selector & Quick Bulk Strip -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center gap-2.5">
+                <button onclick="changeMarkingDate(-1)" class="p-2 rounded-xl bg-slate-100 dark:bg-[#1F2937] hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Previous Day">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 id="marking-date-title" class="font-display font-bold text-base">Today</h3>
+                        <span id="marking-day-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">Monday</span>
+                    </div>
+                    <p id="today-progress-summary" class="text-xs text-slate-500 dark:text-slate-400">One-tap marking updates all percentages instantly</p>
+                </div>
+                <button onclick="changeMarkingDate(1)" class="p-2 rounded-xl bg-slate-100 dark:bg-[#1F2937] hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Next Day">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="resetMarkingDateToToday()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-[#1F2937] hover:bg-slate-200 transition">Today</button>
+                <button id="mark-all-present-btn" onclick="markAllForDay('present')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 hover:bg-emerald-100 transition">All Present</button>
+                <button id="mark-all-cancelled-btn" onclick="markAllForDay('cancelled')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 transition">Cancel All Classes</button>
+                <button id="toggle-day-holiday" onclick="toggleDayHoliday()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 hover:bg-amber-100 transition">Mark Day as Holiday</button>
+            </div>
+        </div>
+
+        <!-- Today's Classes Cards -->
+        <div id="daily-classes-container" class="space-y-3">
+            <!-- Populated dynamically via JS -->
+        </div>
+    </div>
+
+    <!-- Right 5 Cols: Live Recovery Tips & Bunk Safety Advisor -->
+    <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base">Recovery Tips & Bunk Advisor</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Actionable advice to stay above target</p>
+                    </div>
+                </div>
+                <button onclick="switchTab('recovery')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                    <span>Simulator</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- Home Recovery Tips List -->
+            <div id="home-recovery-tips-list" class="space-y-3">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Subject Health Snapshot -->
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+                <h4 class="font-display font-bold text-sm">Subject Standing Overview</h4>
+                <button onclick="switchTab('calendar')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Full Ledger →</button>
+            </div>
+            <div id="today-subject-mini-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+</div>
