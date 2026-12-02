@@ -6,7 +6,12 @@
 2. In the SQL Editor, run [`supabase/schema.sql`](./supabase/schema.sql).
 3. In **Project Settings → API**, copy the project URL and the publishable/anon key. These are the only Supabase values needed by this app.
 4. In **Authentication → URL Configuration**, set the production site URL and add your local and production app URLs to the redirect allow list.
-5. To enable Google sign-in, configure the Google provider under **Authentication → Providers** and add the Supabase callback URL shown there to the Google OAuth client. Google sign-in is optional.
+5. To enable Google sign-in:
+   - Under **Authentication → URL Configuration**, set the site URL to `https://bunkvibe.vercel.app` and add `https://bunkvibe.vercel.app/**` to the redirect URL allow list.
+   - Under **Authentication → Providers → Google**, enable Google and enter the OAuth client ID and secret from Google Cloud.
+   - In the Google Cloud OAuth client's **Authorized JavaScript origins**, add `https://bunkvibe.vercel.app`.
+   - In the Google Cloud OAuth client's **Authorized redirect URIs**, add `https://lergxanqooyajjlcdqnt.supabase.co/auth/v1/callback`. This is the Supabase callback; do not use the Vercel URL as Google's callback.
+   - Save the provider settings. Google sign-in is optional.
 
 ## 2. Configure Vercel
 
@@ -45,3 +50,4 @@ After a user signs in or creates a Supabase account with the same email address 
 - Sign in, update the profile or attendance, and check that the Cloud Sync panel reports a successful save.
 - Sign in on another browser/device and confirm that the same app state loads.
 - In Supabase Table Editor, verify `user_app_state` rows are associated with the corresponding authenticated user IDs.
+- If Google sign-in stops at the Supabase `/auth/v1/authorize` URL, verify that the Google provider is enabled and that the Google OAuth client has the Supabase callback URI above. The app URL (`https://bunkvibe.vercel.app/`) is the separate post-login redirect and must be allowed in Supabase.
