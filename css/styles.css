@@ -1,6 +1,20 @@
 body {
+    background: #FFFFFF;
     font-family: 'Inter', sans-serif;
     transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.dark body {
+    background: #050505;
+}
+
+::selection {
+    background: #DC2626;
+    color: #FFFFFF;
+}
+
+.brand-logo {
+    display: block;
 }
 
 h1,

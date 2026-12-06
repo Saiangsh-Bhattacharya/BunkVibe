@@ -25,9 +25,9 @@ function switchTab(tabId) {
     document.querySelectorAll('.nav-tab').forEach(btn => {
         const isSelected = btn.getAttribute('data-tab') === tabId;
         if (isSelected) {
-            btn.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-indigo-600 text-white shadow-sm shadow-indigo-500/20 transition';
+            btn.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-red-600 text-white shadow-sm shadow-red-500/20 transition';
         } else {
-            btn.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1F2937] transition';
+            btn.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#262626] transition';
         }
     });
 
@@ -310,11 +310,11 @@ function renderHeaderAndProfile(stats) {
     } else {
         alertListEl.replaceChildren(...alerts.map(a => {
             const item = document.createElement('div');
-            item.className = 'p-3 hover:bg-slate-50 dark:hover:bg-[#1F2937]/40 transition';
+            item.className = 'p-3 hover:bg-slate-50 dark:hover:bg-[#262626]/40 transition';
             const heading = document.createElement('div');
             heading.className = 'flex items-center justify-between gap-2';
             const title = document.createElement('span');
-            title.className = 'text-xs font-bold text-indigo-600 dark:text-indigo-400';
+            title.className = 'text-xs font-bold text-red-600 dark:text-red-400';
             title.textContent = a.title || 'Alert';
             const time = document.createElement('span');
             time.className = 'text-[10px] text-slate-400';

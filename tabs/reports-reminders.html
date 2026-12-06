@@ -1,10 +1,10 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
     <!-- Smart Reminders Configuration Card -->
-    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-5 shadow-sm space-y-5">
+    <div class="bg-white dark:bg-[#0A0A0A] border border-slate-200 dark:border-[#262626] rounded-2xl p-5 shadow-sm space-y-5">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+                <div class="p-2.5 rounded-xl bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-400">
                     <i data-lucide="bell-ring" class="w-5 h-5"></i>
                 </div>
                 <div>
@@ -12,12 +12,12 @@
                     <p class="text-xs text-slate-500 dark:text-slate-400">Get notified 10 mins before every lecture</p>
                 </div>
             </div>
-            <button onclick="requestBrowserNotificationPermission()" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 transition">
+            <button onclick="requestBrowserNotificationPermission()" class="px-3 py-1.5 rounded-xl bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-300 text-xs font-semibold hover:bg-red-100 transition">
                 Enable Browser Alerts
             </button>
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-[#1F2937] flex items-start justify-between gap-4">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#050505] border border-slate-200 dark:border-[#262626] flex items-start justify-between gap-4">
             <div class="space-y-1">
                 <div class="flex items-center gap-2">
                     <h4 class="font-semibold text-sm">10-Minute Pre-Class Reminder</h4>
@@ -26,43 +26,43 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400">
                     Fires both a desktop/mobile Browser Notification and an In-App Alert 10 minutes before class with your live subject % and safe-to-skip status.
                 </p>
-                <button onclick="triggerTestPreClassReminder()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                <button onclick="triggerTestPreClassReminder()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">
                     <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
                     <span>Test 10-Minute Browser & In-App Alert</span>
                 </button>
             </div>
             <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
                 <input id="toggle-preclass-reminder" type="checkbox" checked onchange="saveReminderSettings()" class="sr-only peer">
-                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
             </label>
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-[#1F2937] flex items-start justify-between gap-4">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#050505] border border-slate-200 dark:border-[#262626] flex items-start justify-between gap-4">
             <div class="space-y-1">
                 <div class="flex items-center gap-2">
                     <h4 class="font-semibold text-sm">Daily Attendance Log Check-In</h4>
-                    <input id="daily-reminder-time" type="time" value="17:30" onchange="saveReminderSettings()" class="text-xs rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] px-2 py-0.5 font-semibold" />
+                    <input id="daily-reminder-time" type="time" value="17:30" onchange="saveReminderSettings()" class="text-xs rounded-lg bg-white dark:bg-[#0A0A0A] border border-slate-200 dark:border-[#262626] px-2 py-0.5 font-semibold" />
                 </div>
                 <p class="text-xs text-slate-500 dark:text-slate-400">
                     Reminds you in the evening if any of today's classes are still unmarked.
                 </p>
-                <button onclick="triggerTestDailyCheckReminder()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                <button onclick="triggerTestDailyCheckReminder()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">
                     <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
                     <span>Test Daily Log Reminder</span>
                 </button>
             </div>
             <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
                 <input id="toggle-daily-reminder" type="checkbox" checked onchange="saveReminderSettings()" class="sr-only peer">
-                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
             </label>
         </div>
 
-        <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-50 to-violet-50 dark:from-indigo-500/10 dark:to-violet-500/10 border border-indigo-200/70 dark:border-indigo-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-red-50 to-red-50 dark:from-red-500/10 dark:to-red-500/10 border border-red-200/70 dark:border-red-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-                <h4 class="font-semibold text-sm text-indigo-950 dark:text-indigo-200">Sync 10-Min Alarms to Phone Calendar</h4>
-                <p class="text-xs text-indigo-800/80 dark:text-indigo-300/80">Downloads an .ics file with built-in 10-minute pre-class alarms for Google/Apple Calendar.</p>
+                <h4 class="font-semibold text-sm text-red-950 dark:text-red-200">Sync 10-Min Alarms to Phone Calendar</h4>
+                <p class="text-xs text-red-800/80 dark:text-red-300/80">Downloads an .ics file with built-in 10-minute pre-class alarms for Google/Apple Calendar.</p>
             </div>
-            <button onclick="downloadICSFile()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 flex items-center gap-1.5 shadow-sm transition">
+            <button onclick="downloadICSFile()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shrink-0 flex items-center gap-1.5 shadow-sm transition">
                 <i data-lucide="calendar-plus" class="w-4 h-4"></i>
                 <span>Download .ICS</span>
             </button>
@@ -70,7 +70,7 @@
     </div>
 
     <!-- Export Attendance Reports (PDF & Excel/CSV) -->
-    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-5">
+    <div class="bg-white dark:bg-[#0A0A0A] border border-slate-200 dark:border-[#262626] rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-5">
         <div>
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
@@ -94,10 +94,10 @@
                 </div>
             </div>
 
-            <div id="printable-report" class="rounded-2xl border border-slate-200 dark:border-[#1F2937] bg-slate-50/70 dark:bg-[#0B0F19] p-4 space-y-4">
-                <div class="border-b border-slate-200 dark:border-[#1F2937] pb-3 flex flex-wrap justify-between gap-2">
+            <div id="printable-report" class="rounded-2xl border border-slate-200 dark:border-[#262626] bg-slate-50/70 dark:bg-[#050505] p-4 space-y-4">
+                <div class="border-b border-slate-200 dark:border-[#262626] pb-3 flex flex-wrap justify-between gap-2">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">BunkVibe Academic Record</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">BunkVibe Academic Record</span>
                         <h4 id="rep-student-name" class="font-display font-bold text-base">Student Name</h4>
                         <p id="rep-institute-details" class="text-xs text-slate-500 dark:text-slate-400">Institute • Department • Year • Batch</p>
                     </div>
@@ -110,7 +110,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
-                            <tr class="text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-[#1F2937]">
+                            <tr class="text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-[#262626]">
                                 <th class="py-2">Subject</th>
                                 <th class="py-2">Type</th>
                                 <th class="py-2 text-center">Attended / Held</th>
@@ -118,7 +118,7 @@
                                 <th class="py-2 text-right">Status</th>
                             </tr>
                         </thead>
-                        <tbody id="report-table-body" class="divide-y divide-slate-200/60 dark:divide-[#1F2937]"></tbody>
+                        <tbody id="report-table-body" class="divide-y divide-slate-200/60 dark:divide-[#262626]"></tbody>
                     </table>
                 </div>
             </div>

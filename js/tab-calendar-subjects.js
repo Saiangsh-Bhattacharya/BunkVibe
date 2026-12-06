@@ -75,7 +75,7 @@ function renderCalendarTab(stats = computeAttendanceStats()) {
 
         const isToday = dateStr === todayStr;
         cellsHtml += `
-            <button onclick="inspectCalendarDate(${inlineJSArg(dateStr)})" title="${isHoliday ? 'Marked as holiday' : 'Open date'}" aria-label="${isHoliday ? 'Holiday' : 'Open'} ${dateStr}" class="h-12 rounded-xl flex flex-col items-center justify-center gap-1 border ${isToday ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15 font-bold' : 'border-slate-100 dark:border-[#1F2937] hover:bg-slate-50 dark:hover:bg-[#1F2937]/70'} transition">
+            <button onclick="inspectCalendarDate(${inlineJSArg(dateStr)})" title="${isHoliday ? 'Marked as holiday' : 'Open date'}" aria-label="${isHoliday ? 'Holiday' : 'Open'} ${dateStr}" class="h-12 rounded-xl flex flex-col items-center justify-center gap-1 border ${isToday ? 'border-red-500 bg-red-50/70 dark:bg-red-500/15 font-bold' : 'border-slate-100 dark:border-[#262626] hover:bg-slate-50 dark:hover:bg-[#262626]/70'} transition">
                 <span class="text-xs">${day}</span>
                 <span class="w-2 h-2 rounded-full ${dotClass}"></span>
             </button>
@@ -86,7 +86,7 @@ function renderCalendarTab(stats = computeAttendanceStats()) {
     document.querySelectorAll('.sub-filter-btn').forEach(btn => {
         const active = btn.getAttribute('data-subfilter') === subjectFilter;
         btn.className = active
-            ? 'sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#111827] text-indigo-600 dark:text-indigo-400 shadow-sm transition'
+            ? 'sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#0A0A0A] text-red-600 dark:text-red-400 shadow-sm transition'
             : 'sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition';
     });
 
@@ -104,11 +104,11 @@ function renderCalendarTab(stats = computeAttendanceStats()) {
         const clampedWidth = Math.min(100, Math.max(4, sub.pct));
 
         return `
-            <div class="rounded-2xl bg-slate-50/80 dark:bg-[#0B0F19] border ${isLow ? 'border-rose-200 dark:border-rose-500/30' : 'border-slate-200 dark:border-[#1F2937]'} p-4 flex flex-col justify-between gap-3">
+            <div class="rounded-2xl bg-slate-50/80 dark:bg-[#050505] border ${isLow ? 'border-rose-200 dark:border-rose-500/30' : 'border-slate-200 dark:border-[#262626]'} p-4 flex flex-col justify-between gap-3">
                 <div>
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1 ${sub.type === 'Lab' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300'}">
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1 ${sub.type === 'Lab' ? 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300' : 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300'}">
                                 ${escapeHTML(sub.type)} • ${escapeHTML(sub.weight)}x Weight
                             </span>
                             <h4 class="font-display font-bold text-sm sm:text-base">${escapeHTML(sub.subject)}</h4>
@@ -124,7 +124,7 @@ function renderCalendarTab(stats = computeAttendanceStats()) {
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-[#1F2937]">
+                <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-[#262626]">
                     <span class="text-xs font-semibold ${isLow ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">
                         ${isLow ? (sub.isUnreachable ? '100% target is unreachable' : `Need ${sub.classesNeeded} more class${sub.classesNeeded > 1 ? 'es' : ''}`) : `Can skip ${sub.safeToSkip} class${sub.safeToSkip !== 1 ? 'es' : ''}`}
                     </span>

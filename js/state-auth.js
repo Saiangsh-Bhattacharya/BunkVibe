@@ -320,12 +320,12 @@ function switchAuthMode(mode) {
     const signupPanel = document.getElementById('auth-signup-panel');
 
     if (mode === 'login') {
-        loginBtn.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#111827] text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+        loginBtn.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#0A0A0A] text-red-600 dark:text-red-400 shadow-sm transition';
         signupBtn.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 transition';
         loginPanel.classList.remove('hidden');
         signupPanel.classList.add('hidden');
     } else {
-        signupBtn.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#111827] text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+        signupBtn.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#0A0A0A] text-red-600 dark:text-red-400 shadow-sm transition';
         loginBtn.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 transition';
         signupPanel.classList.remove('hidden');
         loginPanel.classList.add('hidden');

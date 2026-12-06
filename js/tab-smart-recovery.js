@@ -85,7 +85,7 @@ function renderRecoveryTab(stats = computeAttendanceStats()) {
             : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Skip Buffer: ${sub.safeToSkip}</span>`;
 
         return `
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200/80 dark:border-[#1F2937]">
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#050505] border border-slate-200/80 dark:border-[#262626]">
                 <div class="min-w-0">
                     <p class="text-xs font-bold truncate">${escapeHTML(sub.subject)} <span class="text-slate-400 font-normal">(${escapeHTML(sub.type)})</span></p>
                     <p class="text-[11px] text-slate-500">${sub.attendedClasses}/${sub.totalClasses} attended • ${sub.remainingSemesterClasses} left in sem</p>

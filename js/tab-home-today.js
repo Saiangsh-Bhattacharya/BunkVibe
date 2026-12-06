@@ -197,14 +197,14 @@ function renderTodayTab(stats = computeAttendanceStats()) {
 
     if (totalDayCount === 0) {
         container.innerHTML = `
-            <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-8 text-center space-y-2.5">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-[#1F2937] mx-auto flex items-center justify-center text-slate-400">
+            <div class="bg-white dark:bg-[#0A0A0A] border border-slate-200 dark:border-[#262626] rounded-2xl p-8 text-center space-y-2.5">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-[#262626] mx-auto flex items-center justify-center text-slate-400">
                     <i data-lucide="coffee" class="w-6 h-6"></i>
                 </div>
                 <h4 class="font-display font-bold text-base">${dayHoliday ? 'Marked as a Holiday' : `No Classes Scheduled on ${dayName}`}</h4>
                 <p class="text-xs text-slate-500 dark:text-slate-400">${dayHoliday ? 'This date is excluded from attendance totals. Remove the holiday above to restore its attendance marks.' : 'Enjoy your off-day, add an extra lecture, or configure your weekly routine.'}</p>
                 <div class="pt-1">
-                    <button onclick="switchTab('setup')" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Edit Weekly Routine</button>
+                    <button onclick="switchTab('setup')" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold">Edit Weekly Routine</button>
                 </div>
             </div>
         `;
@@ -234,21 +234,21 @@ function renderTodayTab(stats = computeAttendanceStats()) {
                     const btnBase = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border transition cursor-pointer';
                     const presentActive = item.status === 'present' ?
                         'bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-500/25' :
-                        'bg-slate-50 dark:bg-[#0B0F19] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#1F2937] hover:border-emerald-500';
+                        'bg-slate-50 dark:bg-[#050505] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#262626] hover:border-emerald-500';
                     const absentActive = item.status === 'absent' ?
                         'bg-rose-600 text-white border-rose-600 shadow-sm shadow-rose-500/25' :
-                        'bg-slate-50 dark:bg-[#0B0F19] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#1F2937] hover:border-rose-500';
+                        'bg-slate-50 dark:bg-[#050505] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#262626] hover:border-rose-500';
                     const cancelActive = item.status === 'cancelled' ?
                         'bg-slate-700 text-white border-slate-700' :
-                        'bg-slate-50 dark:bg-[#0B0F19] text-slate-500 dark:text-slate-400 border-slate-200 dark:border-[#1F2937] hover:border-slate-400';
+                        'bg-slate-50 dark:bg-[#050505] text-slate-500 dark:text-slate-400 border-slate-200 dark:border-[#262626] hover:border-slate-400';
 
                     return `
-                <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3.5">
+                <div class="bg-white dark:bg-[#0A0A0A] border border-slate-200 dark:border-[#262626] rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3.5">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">${escapeHTML(item.time)}</span>
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg ${item.type === 'Lab' ? 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'bg-slate-100 text-slate-600 dark:bg-[#1F2937] dark:text-slate-300'}">${escapeHTML(item.type)} (${escapeHTML(item.weight)}x wt)</span>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300">${escapeHTML(item.time)}</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg ${item.type === 'Lab' ? 'bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300' : 'bg-slate-100 text-slate-600 dark:bg-[#262626] dark:text-slate-300'}">${escapeHTML(item.type)} (${escapeHTML(item.weight)}x wt)</span>
                                 ${item.isExtra ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800">Extra</span>' : ''}
                                 ${item.isArchived ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-200">Past schedule</span>' : ''}
                             </div>
@@ -311,10 +311,10 @@ function renderTodayTab(stats = computeAttendanceStats()) {
     miniGrid.innerHTML = stats.sortedByPct.slice(0, 6).map(sub => {
         const isLow = sub.pct < stats.targetPct;
         return `
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border ${isLow ? 'border-rose-200 dark:border-rose-500/30' : 'border-slate-200 dark:border-[#1F2937]'}">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#050505] border ${isLow ? 'border-rose-200 dark:border-rose-500/30' : 'border-slate-200 dark:border-[#262626]'}">
                 <div class="flex items-center justify-between gap-1 mb-0.5">
                     <span class="text-xs font-bold truncate">${escapeHTML(sub.subject)}</span>
-                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#1F2937] font-semibold">${escapeHTML(sub.type)}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#262626] font-semibold">${escapeHTML(sub.type)}</span>
                 </div>
                 <div class="flex items-baseline justify-between">
                     <span class="font-display font-extrabold text-sm ${isLow ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${sub.pct.toFixed(1)}%</span>

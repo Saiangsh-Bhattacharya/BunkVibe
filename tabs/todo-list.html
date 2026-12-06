@@ -1,49 +1,49 @@
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">Plan your work</p>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-red-600 dark:text-red-400">Plan your work</p>
         <h2 class="mt-1 font-display text-2xl font-bold">To-do List</h2>
         <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Write down a task, set its deadline, and keep track of what is done.</p>
     </div>
-    <button type="button" onclick="requestBrowserNotificationPermission()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+    <button type="button" onclick="requestBrowserNotificationPermission()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition">
         <i data-lucide="bell-ring" class="w-4 h-4"></i>
         Enable browser notifications
     </button>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)] gap-6 items-start">
-    <form id="todo-task-form" onsubmit="addTodoTask(event)" class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-5 shadow-sm space-y-4">
+    <form id="todo-task-form" onsubmit="addTodoTask(event)" class="bg-white dark:bg-[#0A0A0A] border border-slate-200 dark:border-[#262626] rounded-2xl p-5 shadow-sm space-y-4">
         <div>
             <h3 class="font-display font-bold text-base">Add a task</h3>
             <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Choose when you want BunkVibe to remind you.</p>
         </div>
         <label class="block space-y-1.5">
             <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">What do you need to do?</span>
-            <textarea id="todo-task-title" required maxlength="180" rows="3" placeholder="e.g. Finish physics assignment" class="w-full resize-y rounded-xl border border-slate-200 dark:border-[#374151] bg-slate-50 dark:bg-[#0B0F19] px-3.5 py-3 text-sm outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <textarea id="todo-task-title" required maxlength="180" rows="3" placeholder="e.g. Finish physics assignment" class="w-full resize-y rounded-xl border border-slate-200 dark:border-[#374151] bg-slate-50 dark:bg-[#050505] px-3.5 py-3 text-sm outline-none focus:ring-2 focus:ring-red-500"></textarea>
         </label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block space-y-1.5">
                 <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Deadline date</span>
-                <input id="todo-task-date" type="date" required class="w-full rounded-xl border border-slate-200 dark:border-[#374151] bg-slate-50 dark:bg-[#0B0F19] px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                <input id="todo-task-date" type="date" required class="w-full rounded-xl border border-slate-200 dark:border-[#374151] bg-slate-50 dark:bg-[#050505] px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-red-500">
             </label>
             <label class="block space-y-1.5">
                 <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Reminder time</span>
-                <input id="todo-task-time" type="time" value="09:00" required class="w-full rounded-xl border border-slate-200 dark:border-[#374151] bg-slate-50 dark:bg-[#0B0F19] px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                <input id="todo-task-time" type="time" value="09:00" required class="w-full rounded-xl border border-slate-200 dark:border-[#374151] bg-slate-50 dark:bg-[#050505] px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-red-500">
             </label>
         </div>
-        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white hover:bg-indigo-700 transition">
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white hover:bg-red-700 transition">
             <i data-lucide="plus" class="w-4 h-4"></i>
             Add task
         </button>
         <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">Browser reminders are checked while BunkVibe is open. If browser alerts are blocked, the in-app alert will still appear.</p>
     </form>
 
-    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] rounded-2xl p-5 shadow-sm">
+    <div class="bg-white dark:bg-[#0A0A0A] border border-slate-200 dark:border-[#262626] rounded-2xl p-5 shadow-sm">
         <div class="flex items-center justify-between gap-3 mb-4">
             <div>
                 <h3 class="font-display font-bold text-base">Your tasks</h3>
                 <p id="todo-task-count" class="mt-1 text-xs text-slate-500 dark:text-slate-400">No tasks yet</p>
             </div>
-            <span class="shrink-0 rounded-full bg-indigo-50 dark:bg-indigo-500/15 px-3 py-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-300">Saved automatically</span>
+            <span class="shrink-0 rounded-full bg-red-50 dark:bg-red-500/15 px-3 py-1 text-[11px] font-bold text-red-600 dark:text-red-300">Saved automatically</span>
         </div>
         <div id="todo-task-list" class="space-y-3" aria-live="polite"></div>
     </div>

@@ -272,7 +272,7 @@ function showToast(message, variant = 'info') {
     const toast = document.createElement('div');
     const styles = {
         success: 'bg-emerald-600 text-white border-emerald-500',
-        reminder: 'bg-indigo-600 text-white border-indigo-400 shadow-indigo-500/30',
+        reminder: 'bg-red-600 text-white border-red-400 shadow-red-500/30',
         info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700'
     };
     toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-xl text-xs font-semibold flex items-start gap-2.5 transition-all duration-300 ${styles[variant] || styles.info}`;

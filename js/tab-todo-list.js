@@ -124,13 +124,13 @@ function renderTodoTab() {
         const deadline = getTodoDeadline(task);
         const isOverdue = !task.completed && deadline && deadline <= now;
         const card = document.createElement('article');
-        card.className = `flex items-start gap-3 rounded-2xl border p-4 ${task.completed ? 'border-slate-200 bg-slate-50/70 dark:border-[#293241] dark:bg-[#0B0F19]/60' : (isOverdue ? 'border-rose-200 bg-rose-50/60 dark:border-rose-900/50 dark:bg-rose-950/20' : 'border-slate-200 bg-white dark:border-[#293241] dark:bg-[#0B0F19]')}`;
+        card.className = `flex items-start gap-3 rounded-2xl border p-4 ${task.completed ? 'border-slate-200 bg-slate-50/70 dark:border-[#293241] dark:bg-[#050505]/60' : (isOverdue ? 'border-rose-200 bg-rose-50/60 dark:border-rose-900/50 dark:bg-rose-950/20' : 'border-slate-200 bg-white dark:border-[#293241] dark:bg-[#050505]')}`;
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         checkbox.checked = Boolean(task.completed);
         checkbox.setAttribute('aria-label', `${task.completed ? 'Mark incomplete' : 'Mark complete'}: ${task.title}`);
-        checkbox.className = 'mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500';
+        checkbox.className = 'mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-red-600 focus:ring-red-500';
         checkbox.addEventListener('change', () => toggleTodoTask(task.id));
 
         const content = document.createElement('div');
