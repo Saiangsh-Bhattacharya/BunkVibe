@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "BunkVibe — Smart College Attendance",
+  "short_name": "BunkVibe",
+  "description": "Track college attendance, manage your routine, and stay on top of class reminders.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#dc2626",
+  "icons": [
+    {
+      "src": "/assets/icons/bunkvibe-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/bunkvibe-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

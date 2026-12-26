@@ -5,6 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BunkVibe — Smart College Attendance & 75Plus Recovery Engine</title>
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
     <link rel="apple-touch-icon" href="assets/logo.jpg" />
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -91,6 +93,10 @@
         <button onclick="toggleTheme()" title="Toggle Light / Dark Mode" class="fixed top-4 right-4 z-50 p-2.5 rounded-xl bg-white/90 dark:bg-[#0A0A0A]/90 border border-slate-200 dark:border-[#262626] shadow-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
             <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="install-app-auth-button" type="button" onclick="installBunkVibe()" class="fixed top-4 right-16 z-50 flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-sm transition" aria-label="Install BunkVibe app">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Install App</span>
         </button>
 
         <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-[#0A0A0A] border border-slate-200/90 dark:border-[#262626] rounded-3xl shadow-2xl overflow-hidden">
@@ -351,6 +357,10 @@
 
                     <!-- Right Controls: Cloud Sync Status, In-App Alerts Drawer, Theme Toggle, Account & Logout -->
                     <div class="flex items-center gap-2 order-2 lg:order-3">
+                        <button id="install-app-button" type="button" onclick="installBunkVibe()" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-sm transition" aria-label="Install BunkVibe app">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Install App</span>
+                        </button>
                         <!-- Cloud Sync Pill -->
                         <button onclick="openCloudSyncModal()" title="Student Account & Cloud Sync" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-50/90 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/25 text-xs font-semibold transition">
                             <i data-lucide="cloud-check" class="w-4 h-4"></i>
@@ -698,6 +708,7 @@
     <script src="js/tab-reports-reminders.js"></script>
     <script src="js/tab-todo-list.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/pwa-install.js"></script>
 </body>
 
 </html>
