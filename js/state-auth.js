@@ -448,8 +448,13 @@ async function activateSupabaseSession(session) {
     const savedLocal = getStoredAccountState({ email, provider }).state;
     const localMatches = savedLocal &&
         String(savedLocal.account?.email || '').trim().toLowerCase() === email;
+    const localUpdatedAt = Date.parse(savedLocal?.account?.dataUpdatedAt || '');
+    const remoteUpdatedAt = Date.parse(remote.state?.account?.dataUpdatedAt || '');
+    const preferLocalState = localMatches &&
+        Number.isFinite(localUpdatedAt) &&
+        (!Number.isFinite(remoteUpdatedAt) || localUpdatedAt > remoteUpdatedAt);
     const nextState = remote.state
-        ? normalizeAppState(remote.state)
+        ? (preferLocalState ? savedLocal : normalizeAppState(remote.state))
         : localMatches
             ? savedLocal
             : createDefaultState();
@@ -610,7 +615,10 @@ function handleGoogleAuth(mode) {
 async function logoutUser() {
     clearTimeout(cloudSaveTimer);
     const email = appState.account?.email || '';
-    if (supabaseSession) await persistCloudState();
+    if (supabaseSession && !await persistCloudState()) {
+        showToast('Your latest changes could not be synced. You are still signed in; try syncing again before logging out.', 'info');
+        return;
+    }
     const client = window.bunkvibeSupabase;
     if (client) {
         const { error } = await client.auth.signOut();

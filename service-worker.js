@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bunkvibe-app-v1';
+const CACHE_NAME = 'bunkvibe-app-v2';
 const APP_SHELL = [
     '/',
     '/index.html',
@@ -30,6 +30,7 @@ const APP_SHELL = [
     '/privacy.html',
     '/terms.html'
 ];
+const APP_SHELL_PATHS = new Set(APP_SHELL.map(path => new URL(path, self.location.origin).pathname));
 
 self.addEventListener('install', event => {
     event.waitUntil(
@@ -70,7 +71,20 @@ self.addEventListener('fetch', event => {
         return;
     }
 
-    event.respondWith(
-        caches.match(request).then(cached => cached || fetch(request))
-    );
+    if (!APP_SHELL_PATHS.has(url.pathname)) return;
+
+    event.respondWith((async() => {
+        try {
+            const response = await fetch(request, { cache: 'no-cache' });
+            if (response.ok) {
+                const cache = await caches.open(CACHE_NAME);
+                await cache.put(request, response.clone());
+            }
+            return response;
+        } catch (error) {
+            const cached = await caches.match(request);
+            if (cached) return cached;
+            throw error;
+        }
+    })());
 });
